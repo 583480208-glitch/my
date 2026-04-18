@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#133a1b">
+  <title>小账本</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Pocket Ledger</p>
+        <h1>小账本</h1>
+        <p class="subtitle">手机上随手记，收支一眼清楚。</p>
+      </div>
+      <button class="ghost-button" id="installButton" hidden>安装到手机</button>
+    </header>
+
+    <main class="content">
+      <section class="panel summary-panel">
+        <div class="summary-card income">
+          <span>总收入</span>
+          <strong id="incomeTotal">¥0.00</strong>
+        </div>
+        <div class="summary-card expense">
+          <span>总支出</span>
+          <strong id="expenseTotal">¥0.00</strong>
+        </div>
+        <div class="summary-card balance">
+          <span>当前结余</span>
+          <strong id="balanceTotal">¥0.00</strong>
+        </div>
+      </section>
+
+      <section class="panel form-panel">
+        <div class="panel-heading">
+          <h2>新增记录</h2>
+          <p>支持收入和支出分类</p>
+        </div>
+        <form id="entryForm" class="entry-form">
+          <div class="segmented" role="tablist" aria-label="收支类型">
+            <button type="button" class="segment active" data-type="expense">支出</button>
+            <button type="button" class="segment" data-type="income">收入</button>
+          </div>
+
+          <label>
+            <span>金额</span>
+            <input id="amountInput" name="amount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="例如 28.50" required>
+          </label>
+
+          <label>
+            <span>分类</span>
+            <select id="categoryInput" name="category"></select>
+          </label>
+
+          <label>
+            <span>日期</span>
+            <input id="dateInput" name="date" type="date" required>
+          </label>
+
+          <label>
+            <span>备注</span>
+            <input id="noteInput" name="note" type="text" maxlength="40" placeholder="例如 午饭、地铁、工资">
+          </label>
+
+          <button type="submit" class="primary-button" id="submitButton">保存记录</button>
+        </form>
+      </section>
+
+      <section class="panel filter-panel">
+        <div class="panel-heading">
+          <h2>记录筛选</h2>
+          <p>快速看某一类或某一天</p>
+        </div>
+        <div class="filters">
+          <label>
+            <span>类型</span>
+            <select id="typeFilter">
+              <option value="all">全部</option>
+              <option value="expense">支出</option>
+              <option value="income">收入</option>
+            </select>
+          </label>
+          <label>
+            <span>分类</span>
+            <select id="categoryFilter">
+              <option value="all">全部分类</option>
+            </select>
+          </label>
+          <label>
+            <span>日期</span>
+            <input id="dateFilter" type="date">
+          </label>
+          <button type="button" class="secondary-button" id="resetFiltersButton">清空筛选</button>
+        </div>
+      </section>
+
+      <section class="panel insights-panel">
+        <div class="panel-heading">
+          <h2>本月概览</h2>
+          <p>看看钱主要花在哪</p>
+        </div>
+        <div id="categoryBreakdown" class="breakdown-list"></div>
+      </section>
+
+      <section class="panel records-panel">
+        <div class="panel-heading">
+          <h2>账单记录</h2>
+          <p id="recordCountLabel">0 条记录</p>
+        </div>
+        <div id="recordList" class="record-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <template id="recordTemplate">
+    <article class="record-item">
+      <div class="record-main">
+        <div class="record-topline">
+          <strong class="record-category"></strong>
+          <span class="record-amount"></span>
+        </div>
+        <div class="record-meta">
+          <span class="record-date"></span>
+          <span class="record-note"></span>
+        </div>
+      </div>
+      <button type="button" class="delete-button">删除</button>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

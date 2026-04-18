@@ -1,0 +1,17 @@
+{
+  "name": "小账本",
+  "short_name": "小账本",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4efe4",
+  "theme_color": "#133a1b",
+  "description": "一个可以在手机上使用的轻量记账应用。",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
